@@ -1,0 +1,19 @@
+VALLEY VERIFIED — ENV VARS (Auto‑Add + One‑Click Promotion + Canonical Store)
+
+Set these in Netlify: Site settings → Build & deploy → Environment variables.
+
+Required (Auto‑Add + Admin Review + One‑Click Promotion):
+- NETLIFY_ACCESS_TOKEN
+    Netlify personal access token (used server‑side to read/delete form submissions).
+- VV_ADMIN_TOKEN
+    A strong random token you choose. Protects the admin endpoints used by /admin-review.html and /admin.html.
+
+Optional:
+- VV_CANONICAL_STORE
+    Netlify Blobs store name for the canonical directory.
+    Default: vv-canonical
+
+Notes:
+- SITE_ID is provided automatically by Netlify at runtime for Functions.
+- Netlify Blobs is accessed via @netlify/blobs and persists across deploys. It’s used as the canonical directory store. (No external database required.)
+- If NETLIFY_ACCESS_TOKEN is NOT set, the public directory still works (static mode) but user submissions won’t auto-appear and the review queue won’t load.

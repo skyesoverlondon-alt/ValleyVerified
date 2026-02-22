@@ -1,0 +1,6 @@
+/biz/*  /business.html?slug=:splat  200
+/admin  /admin.html  200
+/blog  /blog/index.html  200
+/add  /add.html  200
+/claim  /claim.html  200
+/review  /admin-review.html  200

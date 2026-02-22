@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Claim your Valley Verified listing to confirm ownership and manage verification details."/>
+<title>Valley Verified | Claim Listing</title>
+
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#f59e0b"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="/css/shared.css"/>
+</head>
+
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="scanline"></div>
+<img class="vv-floating-logo" src="/assets/logo1_transparent.png" alt="Valley Verified logo"/>
+
+<nav>
+  <a class="nav-logo" href="/"><span class="nav-dot"></span>VALLEY VERIFIED</a>
+  <ul class="nav-links">
+    <li><a href="/directory.html">Directory</a></li>
+    <li><a href="/add.html">Add Business</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">Get Verified</a></li>
+    <li><a href="/admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-status">CLAIM</div>
+</nav>
+
+<div class="vv-shell">
+  <div class="vv-wrap">
+    <header class="vv-hero" style="padding-bottom:1.2rem;">
+      <div class="vv-kicker">⬡ OWNERSHIP • VERIFICATION • UPDATES</div>
+      <div class="vv-title">CLAIM <span>THIS LISTING</span></div>
+      <p class="vv-sub">
+        Claim request for: <code id="vv-claim-slug">/biz/…</code>
+      </p>
+      <p class="vv-note" style="margin-top:0.8rem;">
+        Provide a proof URL if possible (website/contact page, Google listing, or any public link that ties you to the business).
+      </p>
+    </header>
+
+    <div class="vv-panel">
+      <div class="vv-kicker">CLAIM REQUEST</div>
+
+      <form name="vv_claim_business" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" data-vv-form="claim-business" style="margin-top:1rem;">
+        <input type="hidden" name="form-name" value="vv_claim_business"/>
+        <input type="hidden" name="vv_form_type" value="claim_business"/>
+        <input type="hidden" name="business_slug" value=""/>
+        <input type="hidden" name="bot-field"/>
+
+        <div class="vv-admin-grid" style="grid-template-columns:1fr 1fr;gap:0.9rem;padding-bottom:0;">
+          <div>
+            <label class="vv-label">Owner / Manager Name *</label>
+            <input class="vv-input" name="owner_name" required placeholder="Full name"/>
+          </div>
+          <div>
+            <label class="vv-label">Owner Email *</label>
+            <input class="vv-input" name="owner_email" type="email" required placeholder="name@business.com"/>
+          </div>
+          <div>
+            <label class="vv-label">Owner Phone</label>
+            <input class="vv-input" name="owner_phone" placeholder="(602) 555-0100"/>
+          </div>
+          <div>
+            <label class="vv-label">Proof URL</label>
+            <input class="vv-input" name="proof_url" placeholder="https://example.com/contact or GBP link"/>
+          </div>
+          <div style="grid-column:1 / -1;">
+            <label class="vv-label">Message (optional)</label>
+            <textarea class="vv-input" name="message" rows="4" placeholder="Anything we should know about this listing (hours, address updates, services, etc.)."></textarea>
+          </div>
+
+          <div style="grid-column:1 / -1;">
+            <label class="vv-label">
+              <input type="checkbox" required style="margin-right:0.55rem;transform:translateY(1px);"/>
+              I confirm I’m authorized to claim and represent this business listing.
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
+          <button class="btn btn-primary" type="submit">Submit Claim →</button>
+          <a class="btn btn-outline" href="/directory.html">Directory</a>
+        </div>
+
+        <p class="vv-note" style="margin-top:0.8rem;">
+          Need help? Contact Hub:
+          <a href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">solenterprises.org/pages/contact-hub</a>
+        </p>
+      </form>
+    </div>
+
+    <div id="vv-claim-result"></div>
+
+  </div>
+</div>
+
+<script src="/js/vv-core.js"></script>
+<script src="/js/vv-bg.js"></script>
+<script src="/js/submit.js"></script>
+<script>window.VV_BG && window.VV_BG.start && window.VV_BG.start();</script>
+</body>
+</html>

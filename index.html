@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Valley Verified is a Phoenix-first visibility and trust layer. Verified operators, fast contact, clean local authority."/>
+<title>Valley Verified | Phoenix Metro Verified Operator Network</title>
+
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#f59e0b"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="/css/shared.css"/>
+</head>
+
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="scanline"></div>
+<img class="vv-floating-logo" src="/assets/logo1_transparent.png" alt="Valley Verified logo"/>
+
+<nav>
+  <a class="nav-logo" href="/"><span class="nav-dot"></span>VALLEY VERIFIED</a>
+  <ul class="nav-links">
+    <li><a href="/directory.html">Directory</a></li>
+    <li><a href="/add.html">Add Business</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">Get Verified</a></li>
+    <li><a href="/admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-status" id="build-id">ONLINE</div>
+</nav>
+
+<div class="vv-shell">
+  <div class="vv-wrap">
+    <header class="vv-hero">
+      <div class="vv-kicker">⬡ PHX VALLEY — TRUST & VISIBILITY COMMAND LAYER</div>
+      <div class="vv-title">VALLEY <span>VERIFIED</span></div>
+      <p class="vv-sub">
+        A Phoenix-first operator network: fast contact, clear service menus, and clean local authority.
+        Build the directory once. Populate it forever—one JSON file powers every profile, every widget, every listing.
+      </p>
+
+      <div class="vv-pillrow">
+        <div class="vv-pill">Operator Profiles</div>
+        <div class="vv-pill">Verification Status</div>
+        <div class="vv-pill">Embeddable Widgets</div>
+        <div class="vv-pill">PWA Offline Cache</div>
+      </div>
+
+      <div class="vv-cta">
+        <a class="btn btn-primary" href="/directory.html">Browse Directory →</a>
+        <a class="btn btn-outline" href="/add.html">Add Your Business →</a>
+        <a class="btn btn-outline" href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">Apply / Get Verified →</a>
+        <a class="btn btn-ghost" href="/blog/">Read Phoenix Playbooks →</a>
+      </div>
+
+      <div class="vv-stats" aria-label="Network stats">
+        <div class="vv-stat">
+          <div class="vv-stat-num" id="stat-active">—</div>
+          <div class="vv-stat-label">Active Operators</div>
+        </div>
+        <div class="vv-stat">
+          <div class="vv-stat-num" id="stat-verified">—</div>
+          <div class="vv-stat-label">Verified</div>
+        </div>
+        <div class="vv-stat">
+          <div class="vv-stat-num" id="stat-pending">—</div>
+          <div class="vv-stat-label">Pending</div>
+        </div>
+        <div class="vv-stat">
+          <div class="vv-stat-num" id="stat-cities">—</div>
+          <div class="vv-stat-label">Cities Covered</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hex-div"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="24,2 44,13 44,35 24,46 4,35 4,13" stroke="#f59e0b" stroke-width="2" fill="none"/></svg></div>
+
+    <section class="page-section" style="padding-top:2.5rem;">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">FEATURED <span>OPERATORS</span></h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="vv-note" style="margin-bottom:1rem;">
+        Profiles load from <code>/data/businesses.json</code>. To add or edit listings, use <a href="/admin.html" style="color:var(--amber);text-decoration:none;">Admin</a>, export a fresh JSON, and replace the file.
+      </div>
+
+      <div id="featured-grid" class="vv-grid" aria-label="Featured operator cards"></div>
+    </section>
+
+    <div class="hex-div"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="24,2 44,13 44,35 24,46 4,35 4,13" stroke="#f59e0b" stroke-width="2" fill="none"/></svg></div>
+
+    <section class="page-section" style="padding-top:2.5rem;">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">HOW <span>SCALING</span> WORKS</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="card-label">⬡ One Source of Truth</div>
+          <div class="card-val">A single JSON file powers the whole network.</div>
+          <div class="card-sub">Add 10 or 1,000 operators without hand-writing HTML pages.</div>
+        </div>
+        <div class="info-card">
+          <div class="card-label">⬡ Clean URLs</div>
+          <div class="card-val">/biz/slug routes to one profile template.</div>
+          <div class="card-sub">Netlify redirects map pretty links to <code>business.html?slug=...</code>.</div>
+        </div>
+        <div class="info-card">
+          <div class="card-label">⬡ Embed Anywhere</div>
+          <div class="card-val">Drop the widget on any site.</div>
+          <div class="card-sub">A Shadow DOM widget pulls live data from Valley Verified and links back to profiles.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hex-div"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="24,2 44,13 44,35 24,46 4,35 4,13" stroke="#f59e0b" stroke-width="2" fill="none"/></svg></div>
+
+    <section class="page-section" style="padding-top:2.5rem;">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">EMBED <span>SNIPPET</span></h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <p style="color:var(--chrome);line-height:1.8;font-size:0.9rem;">
+        Put Valley Verified inside other websites as their “trusted operators” module. You control the source directory; they borrow the trust.
+      </p>
+
+      <div class="vv-note" style="margin-top:1rem;">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--amber);letter-spacing:0.14em;margin-bottom:0.5rem;">COPY / PASTE</div>
+        <pre id="embed-snippet" style="white-space:pre-wrap;word-break:break-word;margin:0;color:#fff;"></pre>
+      </div>
+
+      <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <a class="btn btn-outline" href="/embed/widget.js" target="_blank" rel="noopener">Open widget.js →</a>
+        <a class="btn btn-primary" href="/directory.html">Browse Directory →</a>
+        <a class="btn btn-outline" href="/add.html">Add Your Business →</a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="vv-footer">
+    <div class="vv-wrap">
+      <div class="vv-foot-left">
+        <img src="/assets/logo1_transparent.png" alt="Valley Verified" style="width:36px;height:auto;filter:drop-shadow(0 0 10px rgba(245,158,11,0.26));"/>
+        <div>
+          <div class="vv-foot-title">Valley Verified</div>
+          <div class="vv-foot-sub">Phoenix Metro • Trust & Visibility Layer</div>
+        </div>
+      </div>
+      <div class="vv-foot-links">
+        <a href="/directory.html">Directory</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">Contact Hub</a>
+        <a href="https://solenterprises.org/pages/leadership-hub" target="_blank" rel="noopener">Leadership Hub</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/js/vv-core.js"></script>
+<script src="/js/vv-bg.js"></script>
+<script src="/js/index.js"></script>
+<script>
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', ()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+  }
+</script>
+</body>
+</html>

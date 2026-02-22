@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Valley Verified admin editor. Load, edit, and export businesses.json and sitemap.xml."/>
+<title>Valley Verified | Admin</title>
+
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#f59e0b"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="/css/shared.css"/>
+</head>
+
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="scanline"></div>
+<img class="vv-floating-logo" src="/assets/logo1_transparent.png" alt="Valley Verified logo"/>
+
+<nav>
+  <a class="nav-logo" href="/"><span class="nav-dot"></span>VALLEY VERIFIED</a>
+  <ul class="nav-links">
+    <li><a href="/directory.html">Directory</a></li>
+    <li><a href="/add.html">Add Business</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">Get Verified</a></li>
+    <li><a href="/admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-status">ADMIN</div>
+</nav>
+
+<div class="vv-shell">
+  <div class="vv-wrap">
+    <header class="vv-hero" style="padding-bottom:1.2rem;">
+      <div class="vv-kicker">⬡ LOCAL EDITOR • EXPORT PIPELINE</div>
+      <div class="vv-title">DIRECTORY <span>ADMIN</span></div>
+      <p class="vv-sub">
+        This is an in-browser editor. It does not write to the server automatically.
+        You edit the listings, export <code>businesses.json</code>, then replace <code>/data/businesses.json</code> in your site.
+      </p>
+    </header>
+
+    <div id="admin-msg" class="vv-note" style="opacity:0.85;">Ready.</div>
+
+    <div class="vv-admin-grid">
+      <div class="vv-panel">
+        <h3>Listings</h3>
+        <div class="vv-small">Load the current site data, import a JSON file, then export an updated file.</div>
+
+        <div style="margin-top:0.9rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" id="load-from-site">Load from site</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            Import JSON <input id="import-file" type="file" accept="application/json" style="display:none;"/>
+          </label>
+          <button class="btn btn-primary btn-sm" id="export-json">Export businesses.json</button>
+        </div>
+
+        <div style="margin-top:0.9rem;display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+          <input id="vv-admin-token" class="vv-input" type="password" placeholder="Admin token (canonical store)" value="" style="max-width:340px;"/>
+          <button class="btn btn-outline btn-sm" id="load-canonical">Load Canonical</button>
+          <button class="btn btn-primary btn-sm" id="save-canonical">Save Canonical</button>
+          <button class="btn btn-ghost btn-sm" id="seed-canonical">Seed Canonical</button>
+        </div>
+
+        <div style="margin-top:0.9rem;display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+          <input id="base-url" class="vv-input" type="text" placeholder="Base URL for sitemap (optional)" value=""/>
+          <button class="btn btn-outline btn-sm" id="export-sitemap">Export sitemap.xml</button>
+        </div>
+
+        <table class="vv-table" aria-label="Listing table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Rank</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="vv-panel">
+        <h3>Editor</h3>
+        <div class="vv-small">Create a new entry, or edit an existing one. Hours format: <code>Mon – Fri:7:30 AM – 5:30 PM</code> (one per line).</div>
+
+        <div style="margin-top:0.9rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="add-new" type="button">New</button>
+          <button class="btn btn-ghost btn-sm" id="clear-form" type="button">Clear</button>
+          <a class="btn btn-outline btn-sm" href="/directory.html">View Directory →</a>
+        </div>
+
+        <form id="biz-form" class="vv-form">
+          <div class="vv-split">
+            <div>
+              <label>Name</label>
+              <input name="name" type="text" placeholder="Business / Operator name" required/>
+            </div>
+            <div>
+              <label>Slug</label>
+              <input name="slug" type="text" placeholder="auto-generated from name"/>
+            </div>
+          </div>
+
+          <div class="vv-split">
+            <div>
+              <label>Category</label>
+              <input name="category" type="text" placeholder="Auto Repair"/>
+            </div>
+            <div>
+              <label>Rank</label>
+              <input name="rank" type="number" min="1" step="1" placeholder="1"/>
+            </div>
+          </div>
+
+          <div class="vv-split">
+            <div>
+              <label>Status</label>
+              <select name="status">
+                <option value="active_verified">Verified</option>
+                <option value="active_unverified">Submitted</option>
+                <option value="pending">Pending</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div>
+              <label>Status Label (optional)</label>
+              <input name="status_label" type="text" placeholder="ACTIVE — VERIFIED"/>
+            </div>
+          </div>
+
+          <div class="vv-split">
+            <div>
+              <label>Area</label>
+              <input name="area" type="text" placeholder="Tempe / West Valley / North Phoenix"/>
+            </div>
+            <div>
+              <label>Tagline</label>
+              <input name="tagline" type="text" placeholder="General Repair & Maintenance"/>
+            </div>
+          </div>
+
+          <div class="vv-split">
+            <div>
+              <label>Phone (digits)</label>
+              <input name="phone" type="text" placeholder="6025550123"/>
+            </div>
+            <div>
+              <label>Phone Display</label>
+              <input name="phone_display" type="text" placeholder="(602) 555-0123"/>
+            </div>
+          </div>
+
+          <label>Address</label>
+          <input name="address" type="text" placeholder="301 E Dunlap Ave, Phoenix, AZ 85020"/>
+
+          <div class="vv-split">
+            <div>
+              <label>City</label>
+              <input name="city" type="text" placeholder="Phoenix"/>
+            </div>
+            <div>
+              <label>State</label>
+              <input name="state" type="text" placeholder="AZ"/>
+            </div>
+          </div>
+
+          <label>Postal Code</label>
+          <input name="postal_code" type="text" placeholder="85020"/>
+
+          <label>Website</label>
+          <input name="website" type="url" placeholder="https://example.com"/>
+
+          <label>Google Maps URL</label>
+          <input name="map_url" type="url" placeholder="https://www.google.com/maps/search/?api=1&query=..."/>
+
+          <label>Services (comma-separated)</label>
+          <input name="services_safe" type="text" placeholder="Diagnostics, Brakes, Oil Change"/>
+
+          <label>Hours (one per line: label:value)</label>
+          <textarea name="hours" placeholder="Mon – Fri:7:30 AM – 5:30 PM&#10;Saturday:Closed&#10;Sunday:Closed"></textarea>
+
+          <label>About</label>
+          <textarea name="about" placeholder="Short profile description..."></textarea>
+
+          <button class="btn btn-primary" type="submit">Save Entry</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="vv-note">
+      <strong style="color:#fff;">Populate at scale:</strong>
+      keep adding listings here, export JSON, replace <code>/data/businesses.json</code>, and redeploy (or re-drop) your site.
+      For other websites, use <code>/embed/widget.js</code> with the <code>data-vv-*</code> attributes.
+    </div>
+  </div>
+
+  <footer class="vv-footer">
+    <div class="vv-wrap">
+      <div class="vv-foot-left">
+        <img src="/assets/logo1_transparent.png" alt="Valley Verified" style="width:36px;height:auto;filter:drop-shadow(0 0 10px rgba(245,158,11,0.26));"/>
+        <div>
+          <div class="vv-foot-title">Valley Verified</div>
+          <div class="vv-foot-sub">Admin • JSON-driven directory</div>
+        </div>
+      </div>
+      <div class="vv-foot-links">
+        <a href="/">Home</a>
+        <a href="/directory.html">Directory</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">Contact Hub</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/js/vv-core.js"></script>
+<script src="/js/vv-bg.js"></script>
+<script src="/js/admin.js"></script>
+<script>
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', ()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+  }
+  // Pre-fill sitemap base URL with current origin
+  (function(){
+    const el = document.getElementById('base-url');
+    if(el && !el.value) el.value = location.origin;
+  })();
+</script>
+</body>
+</html>

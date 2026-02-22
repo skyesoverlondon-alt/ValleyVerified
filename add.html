@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Submit your business to Valley Verified. Get listed in the Phoenix metro directory and build trust with a verified operator badge."/>
+<title>Valley Verified | Add Your Business</title>
+
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#f59e0b"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="/css/shared.css"/>
+</head>
+
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="scanline"></div>
+<img class="vv-floating-logo" src="/assets/logo1_transparent.png" alt="Valley Verified logo"/>
+
+<nav>
+  <a class="nav-logo" href="/"><span class="nav-dot"></span>VALLEY VERIFIED</a>
+  <ul class="nav-links">
+    <li><a href="/directory.html">Directory</a></li>
+    <li><a href="/add.html" class="nav-active">Add Business</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">Get Verified</a></li>
+    <li><a href="/admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-status">SUBMIT</div>
+</nav>
+
+<div class="vv-shell">
+  <div class="vv-wrap">
+    <header class="vv-hero" style="padding-bottom:1.2rem;">
+      <div class="vv-kicker">⬡ SUBMIT • VERIFY • GET LISTED</div>
+      <div class="vv-title">ADD <span>YOUR BUSINESS</span></div>
+      <p class="vv-sub">
+        Submit your operator profile for the Valley Verified Phoenix metro network.
+        Listings appear as <span class="vv-badge amber">Submitted</span> until verified.
+      </p>
+      <div class="vv-note" style="margin-top:0.75rem;">
+        Your future profile URL preview: <code id="vv-slug-preview">/biz/…</code>
+      </div>
+    </header>
+
+    <div class="vv-panel">
+      <div class="vv-kicker">BUSINESS SUBMISSION FORM</div>
+      <p class="vv-sub" style="margin-top:0.6rem;">
+        Include a Google listing / map link if you have it. That’s the fastest verification lane.
+      </p>
+
+      <!-- Netlify Forms -->
+      <form name="vv_add_business" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" data-vv-form="add-business" style="margin-top:1rem;">
+        <input type="hidden" name="form-name" value="vv_add_business"/>
+        <input type="hidden" name="vv_form_type" value="add_business"/>
+        <input type="hidden" name="slug" value=""/>
+        <input type="hidden" name="bot-field"/>
+
+        <div class="vv-admin-grid" style="grid-template-columns:1fr 1fr;gap:0.9rem;padding-bottom:0;">
+          <div>
+            <label class="vv-label">Business Name *</label>
+            <input class="vv-input" name="business_name" required placeholder="Example: Chapos Tire Shop"/>
+          </div>
+          <div>
+            <label class="vv-label">Category *</label>
+            <select class="vv-select" name="category" required>
+              <option>Auto Repair</option>
+              <option>Tires</option>
+              <option>Barber Shop</option>
+              <option>Tattoo Studio</option>
+              <option>Mobile Mechanic</option>
+              <option>Detailing</option>
+              <option>HVAC</option>
+              <option>Plumbing</option>
+              <option>Electrical</option>
+              <option>Landscaping</option>
+              <option>Cleaning</option>
+              <option>Other Local Service</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="vv-label">Tagline</label>
+            <input class="vv-input" name="tagline" placeholder="Fast, honest service • Same-day availability • etc."/>
+          </div>
+          <div>
+            <label class="vv-label">Phone</label>
+            <input class="vv-input" name="phone" placeholder="(602) 555-0199"/>
+          </div>
+
+          <div>
+            <label class="vv-label">Address</label>
+            <input class="vv-input" name="address" placeholder="Street address (optional for mobile services)"/>
+          </div>
+          <div>
+            <label class="vv-label">City *</label>
+            <input class="vv-input" name="city" required placeholder="Phoenix / Tempe / Mesa / Glendale..."/>
+          </div>
+
+          <div>
+            <label class="vv-label">State</label>
+            <input class="vv-input" name="state" value="AZ" maxlength="2"/>
+          </div>
+          <div>
+            <label class="vv-label">Postal Code</label>
+            <input class="vv-input" name="postal_code" placeholder="850xx"/>
+          </div>
+
+          <div>
+            <label class="vv-label">Website</label>
+            <input class="vv-input" name="website" placeholder="https://example.com"/>
+          </div>
+          <div>
+            <label class="vv-label">Google Listing / Map URL</label>
+            <input class="vv-input" name="map_url" placeholder="https://g.page/... or https://maps.app.goo.gl/..."/>
+          </div>
+
+          <div style="grid-column:1 / -1;">
+            <label class="vv-label">Services (comma or line separated)</label>
+            <textarea class="vv-input" name="services" rows="3" placeholder="Tires, Alignment, Oil Change, Brake Pads, Diagnostics..."></textarea>
+          </div>
+
+          <div style="grid-column:1 / -1;">
+            <label class="vv-label">About / Notes</label>
+            <textarea class="vv-input" name="about" rows="4" placeholder="Short description: what you do, what you specialize in, neighborhoods you serve, etc."></textarea>
+          </div>
+
+          <div style="grid-column:1 / -1;">
+            <div class="vv-kicker" style="margin-top:0.6rem;">OWNER CONTACT (FOR VERIFICATION)</div>
+          </div>
+
+          <div>
+            <label class="vv-label">Owner / Manager Name *</label>
+            <input class="vv-input" name="owner_name" required placeholder="Full name"/>
+          </div>
+          <div>
+            <label class="vv-label">Owner Email *</label>
+            <input class="vv-input" name="owner_email" type="email" required placeholder="name@business.com"/>
+          </div>
+
+          <div>
+            <label class="vv-label">Owner Phone</label>
+            <input class="vv-input" name="owner_phone" placeholder="(602) 555-0100"/>
+          </div>
+          <div>
+            <label class="vv-label">Proof URL (optional)</label>
+            <input class="vv-input" name="proof_url" placeholder="Link showing ownership (website/contact page, GBP, etc.)"/>
+          </div>
+
+          <div style="grid-column:1 / -1;">
+            <label class="vv-label">
+              <input type="checkbox" required style="margin-right:0.55rem;transform:translateY(1px);"/>
+              I confirm I’m authorized to submit this business listing and the information is accurate.
+            </label>
+          </div>
+
+        </div>
+
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
+          <button class="btn btn-primary" type="submit">Submit Business →</button>
+          <a class="btn btn-outline" href="/directory.html">Back to Directory</a>
+        </div>
+
+        <p class="vv-note" style="margin-top:0.8rem;">
+          Need help with verification or upgrades? Use the Contact Hub:
+          <a href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">solenterprises.org/pages/contact-hub</a>
+        </p>
+      </form>
+    </div>
+
+    <div id="vv-submit-result"></div>
+
+  </div>
+</div>
+
+<script src="/js/vv-core.js"></script>
+<script src="/js/vv-bg.js"></script>
+<script src="/js/submit.js"></script>
+<script>window.VV_BG && window.VV_BG.start && window.VV_BG.start();</script>
+</body>
+</html>

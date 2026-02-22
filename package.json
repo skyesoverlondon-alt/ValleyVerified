@@ -1,0 +1,13 @@
+{
+  "name": "valley-verified",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Valley Verified scalable directory (Netlify Functions + Forms + Blobs)",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.0.0"
+  }
+}

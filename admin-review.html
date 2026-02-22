@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Valley Verified admin review queue: submissions and claim requests."/>
+<title>Valley Verified | Review Queue</title>
+
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#f59e0b"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="/css/shared.css"/>
+</head>
+
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="scanline"></div>
+<img class="vv-floating-logo" src="/assets/logo1_transparent.png" alt="Valley Verified logo"/>
+
+<nav>
+  <a class="nav-logo" href="/"><span class="nav-dot"></span>VALLEY VERIFIED</a>
+  <ul class="nav-links">
+    <li><a href="/directory.html">Directory</a></li>
+    <li><a href="/add.html">Add Business</a></li>
+    <li><a href="/admin.html">Admin Editor</a></li>
+    <li><a href="/admin-review.html" class="nav-active">Review Queue</a></li>
+  </ul>
+  <div class="nav-status">REVIEW</div>
+</nav>
+
+<div class="vv-shell">
+  <div class="vv-wrap">
+    <header class="vv-hero" style="padding-bottom:1.2rem;">
+      <div class="vv-kicker">⬡ SUBMISSIONS • CLAIMS • MODERATION</div>
+      <div class="vv-title">REVIEW <span>QUEUE</span></div>
+      <p class="vv-sub">
+        This screen reads Netlify Forms submissions using the Netlify API (via serverless functions). It requires env vars.
+      </p>
+    </header>
+
+    <div class="vv-panel">
+      <div class="vv-kicker">ADMIN AUTH</div>
+      <p class="vv-note" style="margin-top:0.6rem;">
+        Enter your <code>VV_ADMIN_TOKEN</code> (same value you set in Netlify env vars). This is stored only in this browser session.
+      </p>
+
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.8rem;align-items:center;">
+        <input id="vv-admin-token" class="vv-input" type="password" placeholder="VV_ADMIN_TOKEN" style="max-width:420px;"/>
+        <button id="vv-save-token" class="btn btn-outline">Save Token</button>
+
+        <select id="vv-state" class="vv-select" style="max-width:240px;">
+          <option value="">Verified queue</option>
+          <option value="spam">Spam queue</option>
+        </select>
+
+        <button id="vv-load-queue" class="btn btn-primary">Load Queue →</button>
+
+        <div id="vv-admin-msg" class="vv-note" style="margin-left:auto;opacity:0.85;"></div>
+      </div>
+    </div>
+
+    <div class="vv-admin-grid" style="grid-template-columns:1fr 1fr;gap:1rem;">
+      <div>
+        <div class="vv-panel">
+          <div class="vv-kicker">BUSINESS SUBMISSIONS</div>
+          <p class="vv-note" style="margin-top:0.6rem;">
+            “Copy JSON” gives you a record to paste into <code>/admin.html</code> if you want to promote the listing into the canonical directory.
+          </p>
+        </div>
+        <div id="vv-add-queue"></div>
+      </div>
+      <div>
+        <div class="vv-panel">
+          <div class="vv-kicker">CLAIM REQUESTS</div>
+          <p class="vv-note" style="margin-top:0.6rem;">
+            These are ownership requests for existing listings. Verify proof links before making changes.
+          </p>
+        </div>
+        <div id="vv-claim-queue"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="/js/vv-core.js"></script>
+<script src="/js/vv-bg.js"></script>
+<script src="/js/review.js"></script>
+<script>window.VV_BG && window.VV_BG.start && window.VV_BG.start();</script>
+</body>
+</html>

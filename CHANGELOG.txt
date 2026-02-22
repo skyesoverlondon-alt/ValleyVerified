@@ -1,0 +1,10 @@
+CHANGELOG
+VV-SCALABLE-003
+
+Added (self-populating + scalable):
+- Public Add Business form (/add.html) and Claim Listing form (/claim.html) via Netlify Forms.
+- Admin Review Queue (/admin-review.html) backed by Netlify Functions.
+- Canonical directory storage in Netlify Blobs (persists across deploys).
+- One-click promotion: “Approve & Publish” writes a submission into canonical storage and removes it from the queue.
+- Admin canonical tools in /admin.html (load/save/seed canonical store).
+- package.json + @netlify/blobs dependency for canonical storage.

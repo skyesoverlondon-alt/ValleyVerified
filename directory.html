@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Browse Valley Verified operators in the Phoenix metro area. Filter by category, status, and search services."/>
+<title>Valley Verified | Directory</title>
+
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#f59e0b"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="/css/shared.css"/>
+</head>
+
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="scanline"></div>
+<img class="vv-floating-logo" src="/assets/logo1_transparent.png" alt="Valley Verified logo"/>
+
+<nav>
+  <a class="nav-logo" href="/"><span class="nav-dot"></span>VALLEY VERIFIED</a>
+  <ul class="nav-links">
+    <li><a href="/directory.html">Directory</a></li>
+    <li><a href="/add.html">Add Business</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">Get Verified</a></li>
+    <li><a href="/admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-status">DIRECTORY</div>
+</nav>
+
+<div class="vv-shell">
+  <div class="vv-wrap">
+    <header class="vv-hero" style="padding-bottom:1.4rem;">
+      <div class="vv-kicker">⬡ FILTER • SEARCH • OPEN PROFILE</div>
+      <div class="vv-title">OPERATOR <span>DIRECTORY</span></div>
+      <p class="vv-sub">Search by name, city, address, or services. Every profile lives at a clean URL under <code>/biz/</code>.</p>
+    </header>
+
+    <div class="vv-controls">
+      <div class="vv-controls-left">
+        <input id="q" class="vv-input" type="search" placeholder="Search name, city, services..." autocomplete="off"/>
+        <select id="cat" class="vv-select">
+          <option value="">All Categories</option>
+        </select>
+        <select id="st" class="vv-select">
+          <option value="">All Status</option>
+          <option value="active_verified">Verified</option>
+          <option value="active_unverified">Submitted</option>
+          <option value="pending">Pending</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+      <div class="vv-controls-right">
+        <select id="sort" class="vv-select">
+          <option value="rank">Sort: Rank</option>
+          <option value="name">Sort: Name</option>
+          <option value="city">Sort: City</option>
+        </select>
+        <a class="btn btn-primary btn-sm" href="/add.html">Add Your Business →</a>
+        <a class="btn btn-outline btn-sm" href="/admin.html">Edit Listings →</a>
+      </div>
+    </div>
+
+    <div id="dir-grid" class="vv-grid" aria-label="Directory grid"></div>
+  </div>
+
+  <footer class="vv-footer">
+    <div class="vv-wrap">
+      <div class="vv-foot-left">
+        <img src="/assets/logo1_transparent.png" alt="Valley Verified" style="width:36px;height:auto;filter:drop-shadow(0 0 10px rgba(245,158,11,0.26));"/>
+        <div>
+          <div class="vv-foot-title">Valley Verified</div>
+          <div class="vv-foot-sub">Directory • Phoenix Metro</div>
+        </div>
+      </div>
+      <div class="vv-foot-links">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://solenterprises.org/pages/contact-hub" target="_blank" rel="noopener">Contact Hub</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/js/vv-core.js"></script>
+<script src="/js/vv-bg.js"></script>
+<script src="/js/directory.js"></script>
+<script>
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', ()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+  }
+</script>
+</body>
+</html>
